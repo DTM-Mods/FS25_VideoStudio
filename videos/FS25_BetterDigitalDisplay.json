@@ -32,11 +32,11 @@
         },
         {
             "at": 45,
-            "do": "Open Monitor settings, then Colours > Amber terminal",
+            "do": "Open Monitor settings, then Colors > Amber terminal",
             "caption": {
                 "step": 2,
                 "heading": "Monitor settings",
-                "text": "Colours, brightness, size, your own title."
+                "text": "Colors, brightness, size, your own title."
             },
             "speed": 2.5
         },

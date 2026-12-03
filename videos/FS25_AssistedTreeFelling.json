@@ -49,7 +49,7 @@
         "pov#3": {
             "caption": {
                 "step": 3,
-                "heading": "Centre the crane",
+                "heading": "Center the crane",
                 "text": "Folds it back and swings it straight ahead, ready to drive on."
             },
             "keys": [
@@ -58,7 +58,7 @@
                         "Left Shift",
                         "Q"
                     ],
-                    "label": "Centre",
+                    "label": "Center",
                     "at": 1.2
                 }
             ]

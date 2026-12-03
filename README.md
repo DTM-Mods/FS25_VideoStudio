@@ -185,7 +185,8 @@ still best not to `make` a video while you play on the same computer.
 | `tools/vs_record.py`, `vs_cut.py`, `vs_edit.py`, `vs_music.py`, `vs_game.py` | recording, cutting, editing, music, the game |
 | `tools/*.cmd` | double-click shortcuts: `film`, `record`, `make`, `test` |
 | `presets/brand_*.json` | brands |
-| `tests/` | `test_video_studio.py` (the mod, with the engine stubbed in Lua), `test_tools.py` (fast), `test_pipeline.py` (the whole edit from a made-up recording: heavy) |
+| `tests/` | `python tests/run_all.py` runs them all: `test_video_studio.py` and `test_mod_*.py` (the mod, with the engine stubbed in Lua 5.1), `test_tools*.py` (the tools, game and ffmpeg stubbed), `test_music.py` and `test_pipeline.py` (the whole edit from a made-up recording: heavy; they need numpy and ffmpeg). Each check names the requirement it tests |
+| `docs/specs/` | what the mod and the tools must do, as numbered requirements |
 
 ## License
 

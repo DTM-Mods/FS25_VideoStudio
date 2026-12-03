@@ -25,8 +25,8 @@ VS.MOD_DIR = g_currentModDirectory
 VS.ASPECT = 16 / 9
 VS.FOV = 40                  -- degrees (vertical); lower looks more "filmed", less "game"
 VS.FILL = 0.74               -- how much of the picture the machine fills (edge to edge = 1); video wants room
-VS.MIN_DISTANCE = 3          -- metres
-VS.CLEARANCE = 0.7           -- metres the camera stays above the ground
+VS.MIN_DISTANCE = 3          -- meters
+VS.CLEARANCE = 0.7           -- meters the camera stays above the ground
 VS.SETTLE_FIRST_MS = 3000    -- first clip of a run: textures, shadows, LODs, TAA
 VS.SETTLE_MS = 1600          -- later clips (the camera jumped: the new view streams in)
 VS.END_MS = 450              -- END card
@@ -38,7 +38,7 @@ VS.MAX_PLACEABLE_DISTANCE = 150
 VS.MAX_VEHICLE_DISTANCE = 40
 VS.LIST_RADIUS = 150
 VS.MAX_LIST = 40
-VS.CROWN = 4.5               -- metres a tree's branches reach from its trunk (crowns have no collision)
+VS.CROWN = 4.5               -- meters a tree's branches reach from its trunk (crowns have no collision)
 VS.avoidObstacles = true
 VS.quietEnabled = true
 VS.hidePlayer = true
@@ -677,7 +677,7 @@ function VS:poseAt(clip, p)
     return out
 end
 
--- camera and look point in the subject's frame (metres) for a pose
+-- camera and look point in the subject's frame (meters) for a pose
 function VS:poseLocal(clip, q)
     local s, D = clip.subject, clip.D
     local lx = (q.lx or 0) * s.half[1]
@@ -2030,8 +2030,8 @@ end
 -- where you stand (the way you look) as the place for this map; Screenshot Studio's saved spot works too.
 VS.SPOT_RADII = { 40, 70, 100, 140, 190, 250, 320, 400 }
 VS.SPOT_ANGLES = 16
-VS.SPOT_FLAT = 1.0           -- metres up or down allowed over the place
-VS.SPOT_CLEARANCE = 16       -- free metres around the machine: room for the camera's moves
+VS.SPOT_FLAT = 1.0           -- meters up or down allowed over the place
+VS.SPOT_CLEARANCE = 16       -- free meters around the machine: room for the camera's moves
 VS.SPOT_VIEW = 3.0           -- the camera's ring: this many times the machine's radius (+4 m) away
 VS.SPOT_VIEWS = 16           -- views tested round the ring, low and high: none may hit a building
 VS.spots = {}
@@ -2300,7 +2300,7 @@ end
 -- building in the way: for filming the felling. vsMove back returns it.
 VS.TREE_SEARCH = { 60, 120, 200 }
 VS.TREE_ANGLES = 12
-VS.TREE_FLAT = 0.35          -- metres up or down under the machine: on a slope the reaching crane tips it
+VS.TREE_FLAT = 0.35          -- meters up or down under the machine: on a slope the reaching crane tips it
                              -- and Assisted Tree Felling's tilt guard stops (seen at 1.5 m: 1.5 -> 5.5 degrees)
 
 function VS:onTreeHit(id)
@@ -2363,7 +2363,7 @@ function VS:moveToTree(v)
             if t ~= target then
                 if (t.x - x) ^ 2 + (t.z - z) ^ 2 < (radius + 1.5) ^ 2 then return false end
                 -- the head needs room: no trunk near the crane's way in, none next to the tree on this side
-                -- (in a dense wood the head jams on the neighbours: "head stuck"); trees behind it don't matter
+                -- (in a dense wood the head jams on the neighbors: "head stuck"); trees behind it don't matter
                 local sx, sz = target.x - nx, target.z - nz
                 local len2 = sx * sx + sz * sz
                 local u = len2 > 0 and ((t.x - nx) * sx + (t.z - nz) * sz) / len2 or 0
@@ -3257,7 +3257,7 @@ VS.COMMANDS = {
     { "vsFov", "Field of view for the shots in degrees [40]", "consoleFov" },
     { "vsQuiet", "Hide other mods' drawing (Courseplay, AutoDrive, hints) during clips: on/off", "consoleQuiet" },
     { "vsClear", "Camera moves go around walls, poles, trees and cars in the way: on/off", "consoleClear" },
-    { "vsRadius", "Size of a building in metres (when its placement area is wrong)", "consoleRadius" },
+    { "vsRadius", "Size of a building in meters (when its placement area is wrong)", "consoleRadius" },
 }
 
 function VS:loadMap()

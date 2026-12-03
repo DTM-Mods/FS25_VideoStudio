@@ -55,7 +55,7 @@
             "do": "Pick another big item; nudge it with Ctrl+Shift+Arrow keys",
             "caption": {
                 "step": 3,
-                "heading": "To the centimetre",
+                "heading": "To the centimeter",
                 "text": "Ctrl+Shift+Arrows nudge it 10 cm; the first nudge locks it in place."
             },
             "keys": [
