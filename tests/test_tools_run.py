@@ -438,6 +438,8 @@ class R:
 
 vs_common.subprocess = types.SimpleNamespace(run=lambda cmd, **kw: ran.append((cmd, kw)) or R(), TimeoutExpired=Exception)
 vs_common.game_is_running = lambda: True
+real_ffmpeg_exe = vs_common.ffmpeg_exe
+vs_common.ffmpeg_exe = lambda name="ffmpeg": name        # no ffmpeg needed (CI has none)
 vs_common.ffmpeg(["-i", "x"])
 cmd, kw = ran[-1]
 threads = cmd[cmd.index("-threads") + 1]
@@ -446,6 +448,7 @@ check(threads == str(max(2, (os.cpu_count() or 4) // 2)) and (kw.get("creationfl
 vs_common.game_is_running = lambda: False
 vs_common.ffmpeg(["-i", "x"])
 check("-threads" not in ran[-1][0], "RUN-051 all threads when the game isn't running")
+vs_common.ffmpeg_exe = real_ffmpeg_exe
 pk_dir = os.path.join(TMP, "lad", "Microsoft", "WinGet", "Packages", "Gyan.FFmpeg", "bin")
 os.makedirs(pk_dir)
 open(os.path.join(pk_dir, "ffprobe.exe"), "w").close()
