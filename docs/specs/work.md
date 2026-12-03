@@ -3,7 +3,7 @@ Footage of a machine that moves (driven by the player or by `vsDrive`), and the 
 
 ## Moving machines
 - **WORK-001** follow, side and lead keep their pose around the machine while it drives; the camera eases
-  towards where it should be with the shot's lag (see SHOT-005): k = 1 - e^(-dt/lag) of the way each frame, so it
+  toward where it should be with the shot's lag (see SHOT-005): k = 1 - e^(-dt/lag) of the way each frame, so it
   trails a little like a camera operator. A second update in the same frame moves nothing.
 - **WORK-002** flypast puts the camera on a tripod: it stands still for the whole clip, 1.4 m above the bottom of
   the machine's box, ahead of it by `ahead=` meters (default the larger of 2.5 half-lengths and 45% of the way it

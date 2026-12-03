@@ -290,6 +290,50 @@ else:
     sys.modules["soundcard"] = saved_sc
 check(said[0] == "! no game sound: pip install --user soundcard" and r3.audio is None and started
       and said[1].startswith("Recording the game window (x264) to "), f"REC-007 no soundcard: recorded without sound, and it says so ({said})")
+
+# the game's sound, through a stand-in for the soundcard package: the default speakers' loopback
+import numpy as np  # noqa: E402
+asked = []
+ar = vs_record.AudioRecorder(os.path.join(TMP, "game.wav"))
+
+
+class FakeLoopback:
+    chunks = 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def record(self, numframes):
+        FakeLoopback.chunks += 1
+        if FakeLoopback.chunks >= 3:
+            ar._stop.set()
+        return np.full((numframes, 2), 0.5)
+
+
+fake_sc = types.SimpleNamespace(
+    default_speaker=lambda: types.SimpleNamespace(name="Speakers (Game)"),
+    get_microphone=lambda id, include_loopback: asked.append(("mic", id, include_loopback)) or types.SimpleNamespace(
+        recorder=lambda samplerate, channels: asked.append(("rec", samplerate, channels)) or FakeLoopback()))
+saved_sc, saved_time = sys.modules.get("soundcard"), vs_record.time
+sys.modules["soundcard"] = fake_sc
+vs_record.time = types.SimpleNamespace(time=lambda: 5000.0, sleep=lambda s: None)
+try:
+    ar._run()
+finally:
+    vs_record.time = saved_time
+    if saved_sc is None:
+        del sys.modules["soundcard"]
+    else:
+        sys.modules["soundcard"] = saved_sc
+import wave  # noqa: E402
+with wave.open(ar.path, "rb") as wf:
+    wav = (wf.getframerate(), wf.getnchannels(), wf.getsampwidth(), wf.getnframes())
+check(asked == [("mic", "Speakers (Game)", True), ("rec", 48000, 2)] and wav == (48000, 2, 2, 3 * 1200)
+      and ar.frames == 3600 and ar.error is None and abs(ar.start_time - (5000.0 - 1200 / 48000)) < 1e-9,
+      f"REC-003 the speakers' loopback into game.wav, 48 kHz, 2 channels, 16 bits; the first sample's wall clock ({wav}, {ar.start_time})")
 seen = {}
 
 
@@ -403,4 +447,19 @@ check("for %%t in (test_video_studio test_tools test_pipeline) do (" in py and '
       "XTRA-022 test runs test_video_studio, test_tools and test_pipeline; exit code 1 when one fails")
 
 shutil.rmtree(TMP, ignore_errors=True)
+# ---------------------------------------------------------------- the icon
+icon_tmp = tempfile.mkdtemp(prefix="vs_icon_")
+try:
+    os.makedirs(os.path.join(icon_tmp, "tools"))
+    shutil.copy(os.path.join(TOOLS, "make_icon.py"), os.path.join(icon_tmp, "tools"))
+    r = subprocess.run([sys.executable, os.path.join(icon_tmp, "tools", "make_icon.py")], capture_output=True, text=True)
+    drawn = Image.open(os.path.join(icon_tmp, "icon_videoStudio.png"))
+    drawn.load()
+    shipped = Image.open(os.path.join(ROOT, "icon_videoStudio.png")).convert("RGBA")
+    check(r.returncode == 0 and drawn.size == (256, 256) and drawn.mode == "RGBA"
+          and list(drawn.getdata()) == list(shipped.getdata()),
+          "XTRA-030 make_icon.py draws icon_videoStudio.png (256x256 RGBA) in the repository's root: the shipped icon")
+finally:
+    shutil.rmtree(icon_tmp, ignore_errors=True)
+
 done()

@@ -25,7 +25,8 @@ video; the tools record its window, so everything here is about what is on scree
   ((n - 1) mod 255) + 1, so it is never 0.
 - **CLIP-013** The cards are drawn with an image overlay of `textures/white.png` colored per cell when the engine
   can make one, else with `drawFilledRect`; both are the engine's own functions, kept when the mod loads, so
-  muting other mods' drawing (see QUIET-001) never hides them.
+  muting other mods' drawing (see QUIET-001) never hides them. The log says which when the mod loads:
+  `Cards: image overlay` or `Cards: drawFilledRect`.
 - **CLIP-014** The cards are the last thing drawn in a frame: in the mod's draw, over the GUI (menus), and after
   the mission's draw even when another mod appends its own drawing to the mission's draw later (the mission's
   draw is wrapped again when the clip starts).
@@ -56,5 +57,6 @@ video; the tools record its window, so everything here is about what is on scree
 
 ## Stopping
 - **CLIP-040** `vsStop` (and Right Shift + 0) clears the queue. While a clip rolls it answers
-  `Stopping: the clip ends now`: the END card follows at once and the run ends. Before the clip rolls it answers
-  `Stopped`: the clip is dropped and the run ends at once. With nothing going it answers `Nothing running`.
+  `Stopping: the clip ends now`: the END card follows at once and the run ends. Otherwise (before the clip rolls,
+  or while its END card shows) it answers `Stopped`: the clip is dropped (one whose END card was up is not in the
+  clip list either) and the run ends at once. With nothing going it answers `Nothing running`.

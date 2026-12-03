@@ -56,6 +56,8 @@ whole subject fills the picture, see FRAME-010).
   nothing; `vsShot` alone answers `vsShot <shot> [options]: vsShots lists the shots`.
 - **SHOT-020** `vsShots` logs every shot in order with its default length and what it is, then the options, and
   answers `20 shots listed in the log`.
+- **SHOT-021** `anchor=world` keeps the camera's move and its look point where the subject stood when the clip
+  started: when the machine drives on, the camera doesn't go with it.
 
 ## Showcases
 - **SHOT-030** `vsShowcase <set>` queues a set of clips and answers `Showcase <set>: <n> clips`: vehicle (pushin,

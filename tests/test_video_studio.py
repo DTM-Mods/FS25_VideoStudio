@@ -269,7 +269,7 @@ check(T.tiger.cruise == 0, 'VEH-020 vsDrive stop')
 
 # ---------------------------------------------------------------- the sun
 sun = lua.eval('T.newNode(0, 0, 0)')
-T.nodes[sun].dir = lua.table(1, -0.3, 0)        # the light node's +Z points down and to +X: flipped, the sun is up towards -X
+T.nodes[sun].dir = lua.table(1, -0.3, 0)        # the light node's +Z points down and to +X: flipped, the sun is up toward -X
 T.env.lighting.sunLightId = sun
 yaw, up, how = VS.sunYaw(VS)
 check(abs(math.degrees(yaw) - (-90)) < 1e-6 or abs(math.degrees(yaw) + 90) < 1e-6, f"FRAME-040 sun direction from the light node ({math.degrees(yaw):.0f} degrees, via {how})")
@@ -324,7 +324,7 @@ function getRigidBodyType(id) return T.trees[id].log and 2 or 1 end
 local o = T.nodes[T.tiger.rootNode]
 T.trees = {}
 T.treeA = T.newNode(o.x + 30, 100, o.z)                 -- the nearest standing tree
-T.treeB = T.newNode(o.x + 30, 100, o.z + 9)             -- its neighbor: the side towards it is blocked
+T.treeB = T.newNode(o.x + 30, 100, o.z + 9)             -- its neighbor: the side toward it is blocked
 T.logC = T.newNode(o.x + 10, 100, o.z)                  -- a felled log: not a tree to fell
 T.stumpD = T.newNode(o.x + 15, 100, o.z - 3)            -- a stump left by felling (static, but cut)
 T.trees[T.treeA], T.trees[T.treeB], T.trees[T.logC], T.trees[T.stumpD] = {}, {}, { log = true }, { cut = true }

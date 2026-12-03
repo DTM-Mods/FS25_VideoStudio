@@ -235,6 +235,14 @@ m.run(1)
 lst, _ = m.manifest()
 check(r == "Stopping: the clip ends now" and m.frames[0][0] == "end" and m.VS.run is None
       and [c["shot"] for c in lst] == ["static"], "CLIP-040 while rolling: the END card at once, the queued orbit never plays")
+m = Mod()
+m.console("vsShot", "static", "dur=1")
+m.run(4.2, record=False)
+state = m.VS.clip.state if m.VS.clip is not None else None
+r = m.console("vsStop")
+m.run(1, record=False)
+check(state == "end" and r == "Stopped" and m.VS.run is None and not [p for p in m.T.xmlSaved.keys() if "_clips_" in p],
+      f"CLIP-040 while its END card shows: Stopped, the clip dropped and not in a clip list ({state}, {r})")
 
 # ---------------------------------------------------------------- the clip list
 m = Mod()
@@ -275,6 +283,14 @@ e.L("g_localPlayer.vehicle = nil; g_currentMission.vehicleSystem.vehicles = {}")
 e.console("vsShot", "pov", "dur=1")
 e.run(4)
 check(any("/FS25_VideoStudio/misc/_clips_" in p for p in e.T.xmlSaved.keys()), "LIST-002 nothing framed: misc")
+e = Mod()
+e.L("g_localPlayer.vehicle = nil; g_currentMission.vehicleSystem.vehicles = {}")
+e.console("vsFolder", "FS25_Filmed")
+e.console("vsShot", "pov", "dur=1")
+e.run(4)
+lst, root = e.manifest()
+check(lst and lst[0]["what"] == "own camera" and lst[0]["mod"] == "FS25_Filmed" and root["mod"] == "FS25_Filmed",
+      f"LIST-011 a pov clip with no subject: what is own camera, mod the run's ({lst[:1]})")
 s = Mod()
 s.console("vsShot", "static", "dur=5")
 s.run(1, record=False)

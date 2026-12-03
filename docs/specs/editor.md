@@ -66,7 +66,7 @@ Shorts version.
   slides). [manual]
 
 ## Sound
-- **EDIT-040** Music: `generated` makes the track (see MUSIC-001) for the video's length with the storyboard's
+- **EDIT-040** Music: `generated` makes the track (see XTRA-001) for the video's length with the storyboard's
   seed, key and tempo; `none` has none; a file is looped to the length, faded in over 1.2 s and out over the last
   4 s (a fifth of the video when shorter).
 - **EDIT-041** The game's sound and the music are mixed, then brought to -14 LUFS (true peak -1.5 dB, range 11)
@@ -77,7 +77,8 @@ Shorts version.
   contrast (1.08) and color (1.12), the brand's overlay (else a dark gradient at the bottom), and its words in
   capitals at the bottom left, the accent words (else the last word) in the accent color.
 - **EDIT-051** YouTube chapters: Intro at 00:00, each section's chapter where it starts, More mods at the outro;
-  a chapter shorter than 10 s is left out; fewer than 3 means no chapters.
+  a chapter that starts less than 10 s after the last one kept, or lasts less than 10 s, is left out (Intro always
+  stays); fewer than 3 means no chapters.
 - **EDIT-052** `description.txt`: TITLE IDEAS (`<title> | <kicker> | <brand>` and `<title> <version>: showcase |
   FS25`), TAGS (the brand's and the title), then DESCRIPTION: the mod's description, `Download (free): <url>`,
   `Version in this video: <version>`, the chapters, the brand's links, the music credit (the generator's: `made with

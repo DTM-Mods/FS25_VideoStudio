@@ -30,7 +30,7 @@ again.
 | [editor.md](editor.md) | The editor: storyboard, styles, pieces, sound, thumbnail, chapters, teaser, Shorts, check, brand | `EDIT-` |
 | [recorder.md](recorder.md) | The recorder: the game window and its sound | `REC-` |
 | [prompt.md](prompt.md) | The step window and the steps filmed by hand | `PROMPT-` |
-| [extras.md](extras.md) | The music generator, trailers, the tools zip | `XTRA-` |
+| [extras.md](extras.md) | The music generator, trailers, the tools zip, the icon | `XTRA-` |
 
 Tags at the end of a requirement: `[manual]` only checkable in the game (no test needed), `[todo]` planned, not
 built.

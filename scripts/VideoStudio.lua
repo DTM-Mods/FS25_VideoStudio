@@ -1380,7 +1380,7 @@ function VS:applyPose(clip, p, dt)
         local live = self:frameOf(clip.subject)
         pos[4], pos[5], pos[6] = live.cx, live.cy, live.cz
     end
-    -- a camera operator's lag: the camera eases towards where it should be (a second call in the
+    -- a camera operator's lag: the camera eases toward where it should be (a second call in the
     -- same frame, from the GUI update, moves nothing)
     if clip.smooth ~= nil and clip.smooth > 0 then
         if clip.smoothed == nil then

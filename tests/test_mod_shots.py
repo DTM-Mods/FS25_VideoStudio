@@ -165,4 +165,22 @@ check(veh == sets["vehicle"] and queued(b) == sets["building"], "SHOT-031 no set
 r = s.console("vsShowcase", "nope")
 check(r == "Showcases: building, quick, vehicle, work", f"SHOT-032 unknown set ({r})")
 
+# anchor=world: the moves stay where the machine stood; without it they go with the machine
+def drive(anchor):
+    a = Mod()
+    a.console("vsShot", "static", "dur=2", *(["anchor=world"] if anchor else []))
+    a.run(3.2, record=False)
+    cam0 = a.T.nodes[a.VS.camera]
+    before = (cam0.x, cam0.y, cam0.z, cam0.dir[1], cam0.dir[2], cam0.dir[3])
+    a.T.nodes[a.T.tiger.rootNode].z = a.T.nodes[a.T.tiger.rootNode].z + 20
+    a.run(0.5, record=False)
+    cam = a.T.nodes[a.VS.camera]
+    return before, (cam.x, cam.y, cam.z, cam.dir[1], cam.dir[2], cam.dir[3])
+
+
+b0, b1 = drive(True)
+f0, f1 = drive(False)
+check(math.dist(b0, b1) < 1e-6 and abs((f1[2] - f0[2]) - 20) < 1e-6,
+      f"SHOT-021 anchor=world: the camera and its look point stay where the machine stood when it drives on 20 m (without it the camera goes along) ({b0} -> {b1})")
+
 done()

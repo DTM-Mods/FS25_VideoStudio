@@ -48,8 +48,8 @@ for the camera, load one from the shop, or rename a farm for the video.
 
 ## For the video only
 - **VEH-030** `vsSpawn <text>` loads the shop vehicle whose name, file or mod holds the text (a mod's first, then
-  the shortest name) 25 m ahead of where the camera looks, 0.2 m above the ground, not saved with the game, for the
-  player's farm 1; once loaded it is the target. It answers `Loading <name> (<mod or base game>)`; no match
+  the shortest name) 25 m ahead of where the camera looks, 0.2 m above the ground, not saved with the game, for farm
+  1; once loaded it is the target. It answers `Loading <name> (<mod or base game>)`; no match
   answers `No shop vehicle with '<text>' in its name, file or mod`; no text answers `vsSpawn <part of a shop name>`.
 - **VEH-031** `vsFarmName <farm id> <name>` renames that farm for this session only (the runner never saves the
   game) and answers `Farm <id>: '<old>' -> '<name>' (this session only)`; an unknown farm answers

@@ -181,6 +181,9 @@ check(a.VS.fov == 31 and "[VideoStudio] autorun: step 1/5 vsFov 31 -> Field of v
       and any(l.startswith("[VideoStudio] autorun: step 3/5 vsFarmName 1 X -> ERROR ") and "boom" in l for l in logs)
       and "[VideoStudio] autorun: step 4/5 wait -> waiting" in logs and a.T.exited,
       "AUTO-011 commands with their words, an error goes on, an unknown step, wait")
+p_unknown, _ = a.VS.runStep(a.VS, "bogus step")
+p_other, _ = a.VS.runStep(a.VS, "vsFov 40")
+check(p_unknown == 0 and p_other == 1, f"AUTO-012 an unknown step waits 0 s, a command without a pause of its own 1 s ({p_unknown}, {p_other})")
 
 steps = ["vsLight golden", "vsTarget Tiger", "wait 2.5", "vsWeather sun", "vsShot static dur=1", "vsEnter", "vsMove back",
          "vsKeys x", "vsMenu", "quit"]

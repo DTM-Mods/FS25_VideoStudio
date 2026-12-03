@@ -22,7 +22,7 @@ savegame and watches the log; the mod reads the file and runs the steps one afte
   and the steps go on; an unknown step answers `unknown step`.
 - **AUTO-012** The next step starts when the clips a step queued are all filmed and its pause is over: vsLight 4 s,
   vsWeather 6, vsEnter 8, vsMenu 2, vsKeys 4, vsDrive 3, vsWork 4, vsPower 4, vsUnfold 10, vsTarget 1, vsMove 6,
-  vsSpawn 10, vsTab 2, every other command 1 s.
+  vsSpawn 10, vsTab 2, every other command 1 s (an unknown step 0 s).
 - **AUTO-013** After the last step it logs `autorun: done, <n> clip(s)` (every clip filmed during the autorun);
   `quit` logs that and `autorun: quitting` and ends the game.
 - **AUTO-014** The steps also go on while a menu is open (from the GUI's update).

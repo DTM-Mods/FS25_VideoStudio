@@ -1,5 +1,6 @@
-# Music, trailers and the tools zip (XTRA)
-The music generator, trailers cut from many mods' videos, and how the tools are packed for the release.
+# Music, trailers, the tools zip and the icon (XTRA)
+The music generator, trailers cut from many mods' videos, how the tools are packed for the release, and the
+script that draws the mod's icon.
 
 ## Music
 - **XTRA-001** `vs_music.py` (`fs25_video.py music <out.wav> <seconds> [--seed n]`) writes a WAV of exactly that
@@ -37,3 +38,7 @@ The music generator, trailers cut from many mods' videos, and how the tools are 
   exit code 1 when one fails).
 - **XTRA-023** The shortcuts pause at the end only when double-clicked in Explorer, not when started from a
   terminal. [manual]
+
+## The icon
+- **XTRA-030** `tools/make_icon.py` draws the mod's icon, `icon_videoStudio.png` (256x256, RGBA), into the
+  repository's root; the icon in the repository is exactly what it draws.

@@ -9,7 +9,8 @@ films by hand (`fs25_video.py record`, `tools\record.cmd`).
 - **REC-002** The master is HEVC on the graphics card at a constant quality of 17 (NVIDIA: hevc_nvenc, AMD:
   hevc_amf), else x264 ultrafast at crf 14 (17 - 3, never below 10) on the processor; a keyframe every 120 frames.
 - **REC-003** The game's sound is recorded from the speakers (WASAPI loopback) into `game.wav`, 48 kHz, 2
-  channels, 16 bits, with the wall clock time of its first sample. [manual]
+  channels, 16 bits, with the wall clock time of its first sample (the time the first chunk came, less the
+  chunk's length).
 - **REC-007** Without the `soundcard` package the recording goes on without sound and says
   `! no game sound: pip install --user soundcard`.
 - **REC-004** Stopping sends `q` to ffmpeg (killed after 30 s) and writes `recording.json`: the video, encoder,
