@@ -17,7 +17,11 @@ Right Shift + 0: stop.
 
 The game doesn't record video: the Video Studio tools record the game window and cut the clips. Each clip starts and ends with a colored card the tools find in the recording.
 
-Console: vsShot <shot> [options], vsShots, vsShowcase [vehicle|quick|building|work], vsStop, vsLight [preset] [hour], vsWeather, vsVehicleLights, vsDrive <km/h>|stop, vsWork on|off, vsTarget [name], vsList [name], vsEnter [name], vsMenu [name], vsKeys, vsFolder, vsFov, vsQuiet, vsClear, vsRadius.]]></en>
+Console: vsShot <shot> [options], vsShots, vsShowcase [vehicle|quick|building|work], vsStop, vsLight [preset] [hour], vsWeather, vsVehicleLights, vsDrive <km/h>|stop, vsWork on|off, vsTarget [name], vsList [name], vsEnter [name], vsMenu [name], vsKeys, vsFolder, vsFov, vsQuiet, vsClear, vsRadius.
+
+Changelog 0.1.0.27:
+- The tools: test.cmd now runs every offline test.
+- Small cleanups, no change in what the mod does.]]></en>
         <de><![CDATA[Ein Werkzeug für Modder: filmische Kamerafahrten für Videos deiner Mod (YouTube, deine Webseite), vom Spiel gespielt. Nur Einzelspieler.
 
 Rechte Umschalt + 1: Vorstellung. Eine Reihe Kamerafahrten um das, worin du sitzt (mit allem Angehängten), das Ziel oder das nächste Gebäude.
@@ -28,7 +32,11 @@ Rechte Umschalt + 0: Stopp.
 
 Das Spiel nimmt kein Video auf: die Video-Studio-Werkzeuge nehmen das Spielfenster auf und schneiden die Clips. Jeder Clip beginnt und endet mit einer farbigen Karte, die die Werkzeuge in der Aufnahme finden.
 
-Konsole: vsShot <Fahrt> [Optionen], vsShots, vsShowcase [vehicle|quick|building|work], vsStop, vsLight [Preset] [Stunde], vsWeather, vsVehicleLights, vsDrive <km/h>|stop, vsWork on|off, vsTarget [Name], vsList [Name], vsEnter [Name], vsMenu [Name], vsKeys, vsFolder, vsFov, vsQuiet, vsClear, vsRadius.]]></de>
+Konsole: vsShot <Fahrt> [Optionen], vsShots, vsShowcase [vehicle|quick|building|work], vsStop, vsLight [Preset] [Stunde], vsWeather, vsVehicleLights, vsDrive <km/h>|stop, vsWork on|off, vsTarget [Name], vsList [Name], vsEnter [Name], vsMenu [Name], vsKeys, vsFolder, vsFov, vsQuiet, vsClear, vsRadius.
+
+Changelog 0.1.0.27:
+- Die Werkzeuge: test.cmd führt jetzt alle Offline-Tests aus.
+- Kleine Aufräumarbeiten, keine Änderung an dem, was die Mod tut.]]></de>
     </description>
 
     <iconFilename>icon_videoStudio.png</iconFilename>

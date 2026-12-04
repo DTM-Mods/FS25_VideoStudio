@@ -40,7 +40,8 @@ ModHub.
 - **PKG-030** When a savegame loads, the mod registers its console commands (see CMD-001), reads its settings
   (see PLACE-031), takes its version from the mod manager and logs
   `[VideoStudio] Loaded <version>. Right Shift + 1 showcase, 2 orbit, 3 follow, 4 light, 0 stop. vsShots lists the shots.`
-- **PKG-031** Leaving the savegame ends a run that is going (the HUD and the player's camera come back), gives
+- **PKG-031** Leaving the savegame ends a run that is going (the HUD and the player's camera come back; the clip
+  list is written with the clips finished so far, the clip still rolling left out, see LIST-001 and LIST-003), gives
   other mods their drawing back, deletes color copies and shows the originals, puts a moved machine back (see
   PLACE-020), removes every console command, removes and deletes the mod's camera, and forgets the light preset,
   the autorun, the target and the queue.

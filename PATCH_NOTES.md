@@ -4,6 +4,8 @@
 
 - Fixed: `tools/test.cmd` ran only three of the offline tests; it now runs them all (`tests/run_all.py`).
 - The tools: an unused list of farm names removed; the README says which test the CI build leaves out and why.
+- The specs say what leaving the savegame mid-run does to the clip list: it is written with the clips finished so
+  far (PKG-031; this was already so, now it is tested).
 
 ## 0.1.0.26
 

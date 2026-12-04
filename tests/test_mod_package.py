@@ -143,6 +143,18 @@ check(all(d.T.commands[c] is None for c in commands) and d.G.g_cameraManager.cam
 check(d.VS.moved is None and (d.T.nodes[d.T.tiger.rootNode].x, d.T.nodes[d.T.tiger.rootNode].z) == home,
       "PKG-031 leaving: the moved machine is back where it was")
 
+w = Mod()
+w.console("vsShot", "static", "dur=1")
+w.console("vsShot", "orbit", "dur=5")
+w.run(7, record=False)
+rolling = (w.VS.run.count, w.VS.clip.shot, w.VS.clip.state)
+w.VS.deleteMap(w.VS)
+lst, _ = w.manifest()
+check(rolling == (1, "orbit", "roll") and [x["shot"] for x in lst] == ["static"] and w.VS.run is None,
+      f"PKG-031 LIST-001 leaving mid-run: the list has the clips finished so far, not the one rolling ({rolling}, {lst})")
+check(not [p for p in d.T.xmlSaved.keys() if "_clips_" in p],
+      "PKG-031 LIST-003 leaving before a clip finished: no list")
+
 c = Mod()
 c.console("vsShot", "colors", "dur=2")
 c.run(1, record=False)
