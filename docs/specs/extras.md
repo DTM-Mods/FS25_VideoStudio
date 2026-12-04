@@ -34,10 +34,13 @@ script that draws the mod's icon.
   it never goes there) and `VideoStudio_Tools`.
 - **XTRA-022** The `.cmd` shortcuts run `fs25_video.py` (through `_py.cmd`) with `py -3`, else `python`: `film`
   (`run`, asking for the savegame, plan and target when started without arguments, then `--make`), `record`,
-  `make` (asks for the clips folder) and `test` (`test_video_studio.py`, `test_tools.py` and `test_pipeline.py`;
-  exit code 1 when one fails).
+  `make` (asks for the clips folder) and `test` (`tests/run_all.py`: every offline test, see XTRA-024; exit code
+  1 when one fails).
 - **XTRA-023** The shortcuts pause at the end only when double-clicked in Explorer, not when started from a
   terminal. [manual]
+- **XTRA-024** `tests/run_all.py` runs every `tests/test_*.py`, each in its own Python, and exits with 1 when one
+  fails. With the environment variable `CI` set it leaves out `test_pipeline.py` (it encodes a whole video, minutes):
+  every requirement it checks is checked by a faster test too, so the CI build still covers them.
 
 ## The icon
 - **XTRA-030** `tools/make_icon.py` draws the mod's icon, `icon_videoStudio.png` (256x256, RGBA), into the

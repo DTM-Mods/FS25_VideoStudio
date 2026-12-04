@@ -11,8 +11,7 @@ WORK = os.path.join(STUDIO, "autorun")       # backups, kept savegames, log copi
 
 
 # ---------------------------------------------------------------- savegames and the mod
-# farm names that must never be seen in a video (menus, monitors): renamed for the run only
-BLOCKED_FARM_NAMES = {"big koch farms"}
+# every farm gets one of these names for the run only (real players' farm names never show in a video)
 NEUTRAL_FARM_NAMES = ["Green Valley Farm", "Riverside Acres", "Hilltop Grain Co.", "Meadow Brook Farm", "Oak Lane Farm"]
 
 

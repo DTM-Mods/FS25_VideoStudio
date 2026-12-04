@@ -1,5 +1,10 @@
 # Patch notes
 
+## 0.1.0.27
+
+- Fixed: `tools/test.cmd` ran only three of the offline tests; it now runs them all (`tests/run_all.py`).
+- The tools: an unused list of farm names removed; the README says which test the CI build leaves out and why.
+
 ## 0.1.0.26
 
 - Fixed: `vsStop` (Right Shift + 0) while a clip's END card showed dropped that clip, though it had rolled its full

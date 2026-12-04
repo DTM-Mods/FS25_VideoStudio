@@ -442,9 +442,48 @@ check('call "%~dp0_py.cmd" run %SAVE% --plan %PLAN% %VS_TARGET% --make' in film 
       and 'call "%~dp0_py.cmd" record %*' in rec_cmd and 'set /p "CLIPS=' in make_cmd
       and 'call "%~dp0_py.cmd" make "%CLIPS%" %VS_ARGS%' in make_cmd and 'call "%~dp0_py.cmd" --test' in test_cmd,
       "XTRA-022 film (asks for savegame, plan and target, then --make), record, make (asks for the clips folder), test")
-check("for %%t in (test_video_studio test_tools test_pipeline) do (" in py and '|| set "VS_RC=1"' in py
-      and "exit /b %VS_RC%" in py and "exit /b %RC%" in test_cmd,
-      "XTRA-022 test runs test_video_studio, test_tools and test_pipeline; exit code 1 when one fails")
+test_part = py[py.index(":test"):]
+check(r'%VS_PY% "%VS_DIR%..\tests\run_all.py"' in test_part and "exit /b %ERRORLEVEL%" in test_part
+      and "test_video_studio" not in test_part and "exit /b %RC%" in test_cmd,
+      "XTRA-022 test runs tests/run_all.py (every offline test); exit code 1 when one fails")
+
+# tests/run_all.py on a folder of made-up tests: one passes, one fails, a heavy one fails too
+import run_all  # noqa: E402
+fake = os.path.join(TMP, "fake_tests")
+os.makedirs(fake)
+for n, body in (("test_good", 'print("ok  fine")'), ("test_bad", 'print("FAIL broken"); raise SystemExit(1)'),
+                ("test_pipeline", 'print("FAIL heavy"); raise SystemExit(1)')):
+    open(os.path.join(fake, n + ".py"), "w", encoding="utf-8").write(body + "\n")
+open(os.path.join(fake, "harness.py"), "w", encoding="utf-8").write('raise SystemExit("not a test")\n')
+
+
+def run_fake(ci):
+    saved_here, saved_ci = run_all.HERE, os.environ.pop("CI", None)
+    if ci:
+        os.environ["CI"] = "true"
+    run_all.HERE = fake
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        rc = run_all.main()
+    run_all.HERE = saved_here
+    os.environ.pop("CI", None)
+    if saved_ci is not None:
+        os.environ["CI"] = saved_ci
+    return rc, buf.getvalue()
+
+
+rc_local, out_local = run_fake(False)
+check(rc_local == 1 and "FAIL  test_bad.py" in out_local and "FAIL  test_pipeline.py" in out_local
+      and "ok    test_good.py: 1 checks" in out_local and "harness" not in out_local
+      and "1 passed, 0 skipped, 2 failed" in out_local,
+      f"XTRA-024 run_all runs every tests/test_*.py, test_pipeline too, and exits with 1 when one fails ({out_local!r})")
+rc_ci, out_ci = run_fake(True)
+check(rc_ci == 1 and "skip  test_pipeline.py" in out_ci and "FAIL  test_pipeline.py" not in out_ci
+      and "1 passed, 1 skipped, 1 failed" in out_ci,
+      f"XTRA-024 with CI set, test_pipeline is left out ({out_ci!r})")
+os.remove(os.path.join(fake, "test_bad.py"))
+rc_ok, out_ok = run_fake(True)
+check(rc_ok == 0 and "1 passed, 1 skipped, 0 failed" in out_ok, f"XTRA-024 exit code 0 when all pass ({out_ok!r})")
 
 shutil.rmtree(TMP, ignore_errors=True)
 # ---------------------------------------------------------------- the icon
