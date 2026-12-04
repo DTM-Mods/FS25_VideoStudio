@@ -1,5 +1,11 @@
 # Patch notes
 
+## 0.1.0.26
+
+- Fixed: `vsStop` (Right Shift + 0) while a clip's END card showed dropped that clip, though it had rolled its full
+  length; it now ends the usual way and stays in the clip list.
+- Fixed: `vsShot colors max=1` filmed nothing without saying why; it now films the first color (`max=` is at least 1).
+
 ## 0.1.0.25
 
 - Filming by hand: a step window beside the game window (never in the video) shows and says each step and

@@ -75,6 +75,14 @@ got = [c.cfg.baseColor for c in lua_list(m.T.copiesLoaded)]
 n_sel = 19
 want = [[i for i in range(1, 21) if i != 7][int(k * (n_sel - 1) / 4 + 0.5)] for k in range(5)]
 check(got == want and got[0] == 1 and got[-1] == 20, f"COLOR-003 max=5 of 19 selectable: spread, first and last in ({got})")
+for mx in ("1", "0", "1.7"):
+    m = Mod()
+    m.L("local list = {} for i = 1, 20 do list[i] = { name = 'C' .. i, index = i, isSelectable = (i ~= 7) } end; T.storeItem.configurations = { baseColor = list }")
+    m.console("vsShot", "colors", "max=" + mx, "dur=0.5")
+    m.run(20, record=False)
+    got = [c.cfg.baseColor for c in lua_list(m.T.copiesLoaded)]
+    check(got == [1] and any("Colors of Tiger 6S: 1 of 19 x baseColor" in l for l in m.logs()),
+          f"COLOR-004 max={mx}: only the first choice is filmed ({got})")
 
 # ---------------------------------------------------------------- the clips
 m = Mod(extra=COPIES)

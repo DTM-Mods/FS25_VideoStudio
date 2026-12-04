@@ -16,6 +16,7 @@ to the next looks like the paint changing.
 - **COLOR-003** Only the choices the shop lets you pick are filmed (not `isSelectable = false`). With more than
   `max=` (default 12), that many are spread over the list, the first and the last always in: choice
   1 + round(k (n - 1) / (max - 1)) for k = 0 .. max - 1.
+- **COLOR-004** `max=` is rounded down and is at least 1: `max=1` (or 0, or less) films only the first choice.
 
 ## The clips
 - **COLOR-010** Each color is its own clip of `dur=` seconds (default 3), linear, played before whatever was

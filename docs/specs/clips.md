@@ -56,7 +56,7 @@ video; the tools record its window, so everything here is about what is on scree
   its answer.
 
 ## Stopping
-- **CLIP-040** `vsStop` (and Right Shift + 0) clears the queue. While a clip rolls it answers
-  `Stopping: the clip ends now`: the END card follows at once and the run ends. Otherwise (before the clip rolls,
-  or while its END card shows) it answers `Stopped`: the clip is dropped (one whose END card was up is not in the
-  clip list either) and the run ends at once. With nothing going it answers `Nothing running`.
+- **CLIP-040** `vsStop` (and Right Shift + 0) clears the queue. While a clip rolls, or while its END card shows,
+  it answers `Stopping: the clip ends now`: the END card follows at once (or stays up its full time), the clip is
+  kept in the clip list and the run ends. Before the clip rolls it answers `Stopped`: the clip is dropped and the
+  run ends at once. With nothing going it answers `Nothing running`.

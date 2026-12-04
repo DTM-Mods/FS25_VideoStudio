@@ -241,8 +241,9 @@ m.run(4.2, record=False)
 state = m.VS.clip.state if m.VS.clip is not None else None
 r = m.console("vsStop")
 m.run(1, record=False)
-check(state == "end" and r == "Stopped" and m.VS.run is None and not [p for p in m.T.xmlSaved.keys() if "_clips_" in p],
-      f"CLIP-040 while its END card shows: Stopped, the clip dropped and not in a clip list ({state}, {r})")
+lst, _ = m.manifest()
+check(state == "end" and r == "Stopping: the clip ends now" and m.VS.run is None and [c["shot"] for c in lst] == ["static"],
+      f"CLIP-040 while its END card shows: the clip ends the usual way and is kept in the clip list ({state}, {r})")
 
 # ---------------------------------------------------------------- the clip list
 m = Mod()

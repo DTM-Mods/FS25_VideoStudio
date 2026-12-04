@@ -1517,7 +1517,8 @@ end
 function VS:stop()
     self.queue = {}
     if self.clip == nil then return "Nothing running" end
-    if self.clip.state == "roll" then
+    -- rolling, or its END card up: it ends the usual way (the END card in full) and stays in the clip list
+    if self.clip.state == "roll" or self.clip.state == "end" then
         self.clip.stopNow = true
         return "Stopping: the clip ends now"
     end
@@ -1653,10 +1654,12 @@ function VS:startColors(item, subject)
         end
     end
     -- at most maxColors, spread over the list (the first and the last in)
-    local maxColors = tonumber(opts.max) or self.MAX_COLORS
+    local maxColors = math.max(1, math.floor(tonumber(opts.max) or self.MAX_COLORS))
     local pick = {}
     if #all <= maxColors then
         pick = all
+    elseif maxColors == 1 then
+        pick = { all[1] }
     else
         for k = 0, maxColors - 1 do
             table.insert(pick, all[1 + math.floor(k * (#all - 1) / (maxColors - 1) + 0.5)])
